@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>假发技术课程</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .course-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 12px 0 16px;
+    }
+
+    .video-box {
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .course-info {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .lesson-list {
+      margin-top: 16px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lesson-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lesson-item:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-item.active {
+      background: #fff7e6;
+      color: #b86b00;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="course-title">假发门店运营实战课</h1>
+
+    <div class="video-box">
+      <video
+        id="courseVideo"
+        controls
+        playsinline
+        preload="metadata"
+        poster="cover.jpg"
+      >
+        <source src="扎织.mp4" type="video/mp4">
+        您的浏览器不支持视频播放。
+      </video>
+    </div>
+
+    <div class="course-info">
+      <p><strong>课程说明</strong></p >
+      <p>购买后由客服发送观看链接，课程有效期以购买页面说明为准。</p >
+    </div>
+
+    <div class="lesson-list">
+      <div class="lesson-item active" data-video="递针.mp4">
+        <span>第 1 讲：递针</span>
+        <span>观看</span>
+      </div>
+      <div class="lesson-item" data-video="手工钩织.mp4">
+        <span>第 2 讲：手工钩织</span>
+        <span>观看</span>
+      </div>
+      <div class="lesson-item" data-video="扎织.mp4">
+        <span>第 3 讲：扎织</span>
+        <span>观看</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("courseVideo");
+    const lessonItems = document.querySelectorAll(".lesson-item");
+
+    lessonItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const src = item.getAttribute("data-video");
+
+        video.querySelector("source").src = src;
+        video.load();
+        video.play();
+
+        lessonItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
